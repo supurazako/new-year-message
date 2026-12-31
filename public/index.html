@@ -631,13 +631,13 @@
         if (seenBodies.has(parts.main)) seenBodies.clear();
         seenBodies.add(parts.main);
 
-        return [`${name}です。${parts.opener}`, parts.main, parts.closer, SITE_URL]
+        return [`${name}です。${parts.opener}`, parts.main, parts.closer]
           .filter((line) => line !== "")
           .join("\n");
       };
 
       const buildTweetUrl = (text) =>
-        `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`;
+        `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(SITE_URL)}`;
 
       const clearNameError = () => {
         nameError.hidden = true;
