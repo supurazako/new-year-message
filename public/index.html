@@ -3,17 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>おもしろ新年挨拶メーカー</title>
+    <title>新年挨拶メーカー</title>
 
     <meta
       name="description"
-      content="名前を入れるだけで、おもしろおかしい新年の挨拶が完成。そのままツイートできます。"
+      content="名前を入れるだけで、お正月の言葉と日常の言葉が混ざり合ったおもしろ新年の挨拶が完成。そのままツイートできます。"
     />
 
-    <meta property="og:title" content="おもしろ新年挨拶メーカー" />
+    <meta property="og:title" content="新年挨拶メーカー" />
     <meta
       property="og:description"
-      content="名前を入れるだけで、おもしろおかしい新年の挨拶が完成。そのままツイートできます。"
+      content="名前を入れるだけで、お正月の言葉と日常の言葉が混ざり合ったおもしろ新年の挨拶が完成。そのままツイートできます。"
     />
     <meta property="og:url" content="https://new-year.supurazako.com/" />
     <meta
@@ -21,12 +21,12 @@
       content="https://new-year.supurazako.com/og.png"
     />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="おもしろ新年挨拶メーカー" />
+    <meta property="og:site_name" content="新年挨拶メーカー" />
 
-    <meta name="twitter:title" content="おもしろ新年挨拶メーカー" />
+    <meta name="twitter:title" content="新年挨拶メーカー" />
     <meta
       name="twitter:description"
-      content="名前を入れるだけで、おもしろおかしい新年の挨拶が完成。そのままツイートできます。"
+      content="名前を入れるだけで、お正月の言葉と日常の言葉が混ざり合ったおもしろ新年の挨拶が完成。そのままツイートできます。"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
@@ -36,7 +36,7 @@
   </head>
   <body>
     <header>
-      <h1>おもしろ新年挨拶メーカー</h1>
+      <h1>新年挨拶メーカー</h1>
     </header>
     <main>
       <section id="question">
@@ -50,7 +50,7 @@
           id="name-input"
           type="text"
           maxlength="12"
-          placeholder="例: スプラザコ"
+          placeholder="例: 新年太郎"
           aria-label="あなたの名前"
           autocomplete="off"
         />
@@ -95,10 +95,14 @@
       const retryButton = retrySection.querySelector("#retry-button");
       const restartButton = retrySection.querySelector("#restart");
 
-      document.querySelector("#year").textContent = new Date().getFullYear();
+      const NOW = new Date();
+      const THIS_YEAR = NOW.getFullYear();
+
+      document.querySelector("#year").textContent = THIS_YEAR;
 
       const SITE_URL = "https://new-year.supurazako.com/";
-      const HASHTAG = "おもしろ新年挨拶メーカー";
+      const HASHTAG = "新年挨拶メーカー";
+      const BODY_MAX = 96;
 
       const OPENERS = [
         "あけましておめでとうございます。",
@@ -106,33 +110,6 @@
         "謹賀新年。",
         "新年おめでとうございます。",
         "明けましておめでとうございます。",
-      ];
-
-      const CORES = [
-        "今年の抱負は「早起き」です。何時からを早起きと呼ぶかは、追って検討いたします。",
-        "今年の抱負は「こたつから出る」です。なお、こたつの中は大変快適であることが判明しております。",
-        "今年こそ計画的に物事を進めます。まずはこの決意を書いたメモを探すところから始めます。",
-        "今年の目標は「健康的な生活」です。具体的には、夜更かしを夜中の2時までに留めます。",
-        "今年の抱負は「節約」です。初売りには行きません。福袋だけは別枠で検討しております。",
-        "今年こそ早起きを習慣化いたします。目標は朝9時です。達成できれば立派な早起きです。",
-        "今年は「運動する」と決めました。とりあえず、布団から出る運動から始める所存です。",
-        "今年こそ本を読む年にいたします。積読（つんどく）は、すでに読了ということで処理済みです。",
-        "年末の大掃除は順調です。押し入れを開けたところで、作戦を中断しております。",
-        "鏡餅の分解を試みましたが、分解できないことが判明いたしました。ご報告まで。",
-        "初詣でおみくじを引いたところ「大吉」でした。調子に乗らないよう気をつけます。",
-        "おせちを食べすぎました。体重計に乗るのは、三が日が明けてからにいたします。",
-        "元旦に「今年こそ早起きする」と宣言しましたが、先ほどまで布団の中におりました。",
-        "初夢を見ました。布団の中で寝ている夢でしたが、寝正月としては上出来だと思います。",
-        "年賀状を書こうと筆を執ったところ、手にしていたのはスマートフォンでした。",
-        "年末に買った鏡餅が、まだ鏡餅の形をしております。食べどきが分かりません。",
-        "旧年中は大変お世話になりました。今年も何かとご迷惑をおかけするかと存じます。",
-        "お年玉の受付は本日より開始しております。金額の上限は設けておりません。なお、下限も設けておりません。",
-        "今年こそはおごらせていただきます。実施時期については、追ってご連絡いたします。",
-        "昨年の忘年会で言いそびれた話を、今年の新年会でいたします。内容はまだ決めておりません。",
-        "今年も「今度ご飯行きましょう」と申し上げる所存です。実現率は昨年と同程度を見込んでおります。",
-        "新年早々恐縮ですが、去年借りた本をまだ読んでおりません。今年こそ返却いたします。",
-        "新年の抱負を聞かれたので「前向きに生きる」と答えておきました。具体的な予定は未定です。",
-        "財布の中身は年末から進化しておりませんが、気持ちだけは新札でございます。",
       ];
 
       const CLOSERS = [
@@ -143,8 +120,463 @@
         "今年も温かく見守っていただけますと幸いです。",
       ];
 
+      // 単語を組み合わせて、もっともらしい用語を作る
+      const MODIFIERS = [
+        { word: "爆速", joiner: "" },
+        { word: "無限", joiner: "" },
+        { word: "特濃", joiner: "" },
+        { word: "濃厚", joiner: "" },
+        { word: "大容量", joiner: "" },
+        { word: "高級", joiner: "" },
+        { word: "激安", joiner: "" },
+        { word: "手作り", joiner: "" },
+        { word: "自家製", joiner: "" },
+        { word: "冷凍", joiner: "" },
+        { word: "低糖質", joiner: "" },
+        { word: "高たんぱく", joiner: "" },
+        { word: "小さな", joiner: "" },
+        { word: "知る人ぞ知る", joiner: "" },
+        { word: "誰も知らない", joiner: "" },
+        { word: "完全無欠", joiner: "の" },
+        { word: "新発売", joiner: "の" },
+        { word: "数量限定", joiner: "の" },
+        { word: "期間限定", joiner: "の" },
+        { word: "冬限定", joiner: "の" },
+        { word: "爆売れ", joiner: "の" },
+        { word: "大人気", joiner: "の" },
+        { word: "幻", joiner: "の" },
+        { word: "伝説", joiner: "の" },
+        { word: "奇跡", joiner: "の" },
+        { word: "究極", joiner: "の" },
+        { word: "公式", joiner: "の" },
+        { word: "非公式", joiner: "の" },
+        { word: "巷で噂", joiner: "の" },
+        { word: "巷で話題", joiner: "の" },
+        { word: "昨日できたばかり", joiner: "の" },
+        { word: "年末年始限定", joiner: "の" },
+        { word: "令和最新", joiner: "の" },
+        { word: "謎", joiner: "の" },
+        { word: "例", joiner: "の" },
+        { word: "例年通り", joiner: "の" },
+        { word: "訳あり", joiner: "の" },
+        { word: "食べ放題", joiner: "の" },
+        { word: "手抜き", joiner: "の" },
+        { word: "深夜", joiner: "の" },
+        { word: "早朝", joiner: "の" },
+        { word: "昭和", joiner: "の" },
+        { word: "平成レトロ", joiner: "な" },
+        { word: "革命的", joiner: "な" },
+        { word: "未来的", joiner: "な" },
+        { word: "伝統的", joiner: "な" },
+        { word: "圧倒的", joiner: "な" },
+        { word: "画期的", joiner: "な" },
+        { word: "巨大", joiner: "な" },
+        { word: "大げさ", joiner: "な" },
+        { word: "雑", joiner: "な" },
+        { word: "適当", joiner: "な" },
+        { word: "本格的", joiner: "な" },
+        { word: "オーガニック", joiner: "な" },
+        { word: "バズり確実", joiner: "な" },
+        { word: "迷惑", joiner: "な" },
+        // ネット・テック系
+        { word: "量子", joiner: "" },
+        { word: "リモート", joiner: "" },
+        { word: "時短", joiner: "" },
+        { word: "映える", joiner: "" },
+        { word: "エモい", joiner: "" },
+        { word: "尊い", joiner: "" },
+        { word: "AI搭載", joiner: "の" },
+        { word: "生成AI搭載", joiner: "の" },
+        { word: "コスパ最強", joiner: "の" },
+        { word: "タイパ最強", joiner: "の" },
+        { word: "クラウド", joiner: "型" },
+        { word: "ガチャ", joiner: "型" },
+        { word: "サブスク", joiner: "型" },
+        { word: "ハルシネーション", joiner: "混じりの" },
+      ];
+
+      const NOUNS = [
+        // お正月
+        "初詣",
+        "初夢",
+        "初日の出",
+        "年賀状",
+        "おせち",
+        "鏡餅",
+        "門松",
+        "しめ縄",
+        "お年玉",
+        "福袋",
+        "初売り",
+        "雑煮",
+        "こたつ",
+        "布団",
+        "寝正月",
+        "三が日",
+        "元旦",
+        "年越しそば",
+        "おみくじ",
+        "大吉",
+        "新年会",
+        "大掃除",
+        "書き初め",
+        "体重計",
+        "年始回り",
+        "帰省",
+        "紅白",
+        "福笑い",
+        "かるた",
+        "干支",
+        "ひつじ",
+        "抱負",
+        "早起き",
+        "二度寝",
+        "年越し",
+        "除夜の鐘",
+        "煩悩",
+        "寝不足",
+        "正月太り",
+        // 日常・食べ物・ネット
+        "プリン",
+        "ラーメン",
+        "カレー",
+        "みかん",
+        "餅",
+        "目玉焼き",
+        "カップ麺",
+        "納豆",
+        "チョコ",
+        "アイス",
+        "焼き芋",
+        "鍋",
+        "コーヒー",
+        "昼寝",
+        "満員電車",
+        "会議",
+        "締切",
+        "筋トレ",
+        "ダイエット",
+        "貯金",
+        "散歩",
+        "皿洗い",
+        "スマホ",
+        "ゲーム",
+        "動画",
+        "くじ",
+        "宝くじ",
+        "プレゼント",
+        "忘年会",
+      ];
+
+      const SUFFIXES = [
+        "量子化",
+        "クラウド化",
+        "自動化",
+        "最適化",
+        "AI化",
+        "生成AI化",
+        "機械学習",
+        "深層学習",
+        "強化学習",
+        "ファインチューニング",
+        "プロンプトエンジニアリング",
+        "リファクタリング",
+        "アーキテクチャ",
+        "ガバナンス",
+        "マネジメント",
+        "エンジニアリング",
+        "分散処理",
+        "非同期処理",
+        "トークン節約",
+        "コンテキスト圧縮",
+        "アップデート",
+        "バージョンアップ",
+        "デプロイ",
+        "実装",
+        "移行",
+        "統合",
+        "再設計",
+        "無人化",
+        "パラメータ調整",
+        "マルチモーダル化",
+        "エージェント化",
+        "自動運転",
+        "映画化",
+        "アニメ化",
+        "ゲーム化",
+        "ガチャ化",
+        "サブスク化",
+        "電子化",
+        "巨大化",
+        "小型化",
+        "高級化",
+        "簡略化",
+        "省力化",
+        "再発明",
+        "DX",
+        "マーケティング",
+        "ブランディング",
+        "ストーリー",
+        "世界観",
+        "美学",
+        "健康法",
+        "ダイエット",
+        "働き方改革",
+        "アレンジ",
+        "食べ比べ",
+      ];
+
+      // 文の部品
+      const GOAL_LEADS = [
+        "今年の抱負は",
+        "今年の目標は",
+        "今年のテーマは",
+        "新年の抱負は",
+      ];
+      const GOAL_CAVEATS = [
+        "具体的な内容は追って発表いたします。",
+        "何を指しているのかは私にも分かっておりません。",
+        "進捗は随時、私の心の中で報告いたします。",
+        "達成できなくても、宣言した時点で半分達成したようなものです。",
+        "まずは布団から出るところから始めます。",
+        "なお、実施時期は未定です。",
+        "とりあえず口に出すことで達成感を得ております。",
+        "来年の私に丸投げする予定です。",
+        "ただし、こたつの中でのみ有効です。",
+        "効果のほどは保証いたしかねます。",
+      ];
+      const PRACTICE_CAVEATS = [
+        "具体的なやり方はまだ決めておりません。",
+        "まずは私が何を言っているのか言語化するところから始めます。",
+        "周囲の反応は気にしない所存です。",
+        "進捗は追ってご報告いたします。",
+        "たぶん続きません。",
+        "やる気だけは満々でございます。",
+      ];
+      const LIST_LEADS = [
+        "今年の私を構成する3つの要素",
+        "今年の私を支える3本柱",
+        "今年の私を動かす3つの原動力",
+        "今年の私を構成する3つの成分",
+        "今年の私の3大目標",
+        "今年の私に実装する3つの新機能",
+        "今年の私が誇る3つの最新アーキテクチャ",
+      ];
+      const BUILD_LEADS = [
+        "現在、「{t}」を準備しておりますが、",
+        "只今、「{t}」を開発中ですが、",
+        "「{t}」を導入いたしましたが、",
+        "「{t}」を試しておりますが、",
+        "「{t}」を本格導入したところ、",
+        "「{t}」に挑戦しておりますが、",
+      ];
+      const BUILD_STATUSES = [
+        "まだ一度も使っておりません",
+        "すぐに眠くなります",
+        "まだ届いておりません",
+        "どこに置いたか忘れました",
+        "思ったより高カロリーでした",
+        "毎日こたつに吸い込まれております",
+        "賞味期限が切れております",
+        "誰も止め方を知りません",
+        "サーバーは落ちております",
+        "ログインできません",
+        "結局まだ一度も動いておりません",
+        "エラーだけは順調に出ております",
+      ];
+      const TRIAL_RESULTS = [
+        "布団から出られませんでした",
+        "鏡餅は分解できませんでした",
+        "二度寝という重大なバグが発生しました",
+        "なぜか年賀状が書けませんでした",
+        "おみくじで大吉が出ました。原因は不明です",
+        "例のごとく私が寝ていました",
+        "おせちが先に消えました",
+        "改善は見られませんでしたが、新年の気分は上々です",
+        "気づいたら三が日が終わっておりました",
+        "思ったより普通でした",
+        "二度寝の回数が過去最高を更新しました",
+        "結局こたつから出ませんでした",
+        "財布の中身だけが減りました",
+      ];
+      const SOMEWHERE_ASPECTS = [
+        "やる気",
+        "意識",
+        "抱負",
+        "向上心",
+        "記憶",
+        "正月気分",
+        "計画性",
+        "睡眠欲",
+        "年賀状",
+        "お年玉",
+        "集中力",
+        "モチベーション",
+        "新年の抱負",
+        "二度寝の計画",
+        "早起きの決意",
+      ];
+      const SOMEWHERE_PLACES = [
+        "こたつの中",
+        "布団の中",
+        "冷蔵庫の中",
+        "冷凍庫の中",
+        "押し入れの奥",
+        "カバンの底",
+        "財布の中",
+        "スマホの中",
+        "クラウド上",
+        "メタバース内",
+        "夢の中",
+        "胃袋の中",
+      ];
+      const SOMEWHERE_PROBLEMS = [
+        "まだ見つかりません",
+        "賞味期限が切れております",
+        "取り出す気力がございません",
+        "存在を忘れておりました",
+        "入り口が分かりません",
+        "今年も増える見込みがありません",
+        "ログインできません",
+        "サーバーは落ちております",
+        "誰かに借りたままです",
+        "まだ解凍しておりません",
+        "私にも場所が分かりません",
+      ];
+      const UPDATE_TWISTS = [
+        "バージョン番号以外に変更点はございません。",
+        "変更点はございませんが、動作は軽くなった気がします。",
+        "主な変更点は気分です。",
+        "互換性は切り捨てました。",
+        "ただし、実際の作業は来年の私が担当いたします。",
+        "まずはバージョン番号を上げるところから始めます。",
+        "アップデート内容は年末に発表いたします。",
+        "来年も同じバージョン番号でいきます。",
+      ];
+      const PRODUCT_REMARKS = [
+        "パッケージが全てでございます。",
+        "中身は入っておりません。",
+        "味はまだ確認しておりません。",
+        "お一人様1個までとさせていただきます。",
+        "来年も同じ商品を出します。",
+        "初回限定ではございません。いつでも買えます。",
+        "数量限定ではございません。誰も買いません。",
+      ];
+      const HATSUURI_REMARKS = [
+        "福袋より中身が不明です。",
+        "レシートは取ってあります。",
+        "使う予定はございません。",
+        "定価は聞いておりません。",
+        "箱はまだ開けておりません。",
+        "家族と被りました。",
+        "買った記憶がございません。",
+      ];
+      const DEFINITION_TWISTS = [
+        "大事なのは中身ではなく名前です。",
+        "それ以上の説明はございません。",
+        "私にもよく分かっておりません。",
+        "今年いちばんの断言です。",
+        "聞かれても困ります。",
+        "とりあえず、かっこいいと思います。",
+        "詳しい方教えてください。",
+      ];
+      const ERA_TWISTS = [
+        "つまり、今年のことです。",
+        "おそらく来年もそうです。",
+        "私はそう信じております。",
+        "異論は認めません。",
+        "たぶんそういうことです。",
+        "とにかくそういうことにしておきます。",
+      ];
+      const PROHIBIT_REASONS = [
+        "昨年、見事に失敗したためです。",
+        "理由は特にございません。",
+        "やるとろくなことがないためです。",
+        "二度寝の原因になるためです。",
+        "個人的な事情でございます。",
+        "なんとなく危なそうだったためです。",
+        "有識者に相談したところ、止められたためです。",
+      ];
+      const SAN_GATSU_REMARKS = [
+        "後悔はしておりません。",
+        "すでに捧げ終えました。",
+        "残りは寝て過ごします。",
+        "たぶんあっという間です。",
+        "何に捧げたのかは私にも分かりません。",
+      ];
+      const GREETING_REMARKS = [
+        "相手の反応は見ておりません。",
+        "どうか温かく迎えてください。",
+        "意味は特にございません。",
+        "失礼があればご容赦ください。",
+        "今年はこれで通す所存です。",
+      ];
+      const OMIKUJI_REMARKS = [
+        "内容はよく分かりませんが、大吉だと思っておきます。",
+        "吉凶の判定は保留といたします。",
+        "たぶん良いことがあります。",
+        "持ち帰って飾っておきます。",
+        "読み上げたら急に眠くなりました。",
+      ];
+      const NENGAJO_REMARKS = [
+        "宛名はまだ書いておりません。",
+        "宛先は追って検討いたします。",
+        "読んだ人は少ないと思われます。",
+        "インクはまだ乾いておりません。",
+        "刷ったのは1枚だけです。",
+        "文面はこれで合っている気がしません。",
+      ];
+      const COMPARE_RESULTS = [
+        "有意な差はございませんでした",
+        "どちらも動きませんでした",
+        "両方とも私が眠くなりました",
+        "測定前に寝落ちしました",
+        "誤差の範囲内です",
+        "結論は出ませんでしたが、楽しかったです",
+        "どちらも鏡餅のままでした",
+      ];
+
+      // 文型（単語の組み合わせで毎回ちがう一文になる）
+      const FRAMES = [
+        () =>
+          `${pick(GOAL_LEADS)}「${makeTerm()}」です。${pick(GOAL_CAVEATS)}`,
+        () =>
+          `今年は「${makeTerm()}」を実践してまいります。${pick(PRACTICE_CAVEATS)}`,
+        () =>
+          `${pick(LIST_LEADS)}は「${makeTerm()}」「${makeTerm()}」「${makeTerm()}」です。`,
+        () =>
+          `${pick(BUILD_LEADS).replace("{t}", makeTerm())}${pick(BUILD_STATUSES)}。`,
+        () => `「${makeTerm()}」を試しましたが、${pick(TRIAL_RESULTS)}。`,
+        () =>
+          `私の${pick(SOMEWHERE_ASPECTS)}は${pick(SOMEWHERE_PLACES)}にありますが、${pick(SOMEWHERE_PROBLEMS)}。`,
+        () => `${THIS_YEAR}年、アップデートします。${pick(UPDATE_TWISTS)}`,
+        () => `今年の新商品は「${makeTerm()}」です。${pick(PRODUCT_REMARKS)}`,
+        () => `初売りで「${makeTerm()}」を買いました。${pick(HATSUURI_REMARKS)}`,
+        () => {
+          const term = makeTerm();
+          return `「${term}」とは、${term}のことです。${pick(DEFINITION_TWISTS)}`;
+        },
+        () => {
+          const term = makeTerm();
+          return `${term}の時代とは、${term}がある時代のことです。${pick(ERA_TWISTS)}`;
+        },
+        () => `今年は「${makeTerm()}」を禁止いたします。${pick(PROHIBIT_REASONS)}`,
+        () => `三が日は「${makeTerm()}」に捧げます。${pick(SAN_GATSU_REMARKS)}`,
+        () =>
+          `年始回りでは「${makeTerm()}」とご挨拶しております。${pick(GREETING_REMARKS)}`,
+        () =>
+          `初詣でおみくじを引いたところ、「${makeTerm()}」と書いてありました。${pick(OMIKUJI_REMARKS)}`,
+        () =>
+          `今年の年賀状には「${makeTerm()}」と書きました。${pick(NENGAJO_REMARKS)}`,
+        () =>
+          `「${makeTerm()}」と「${makeTerm()}」を比較したところ、${pick(COMPARE_RESULTS)}。`,
+      ];
+
       const SPECIAL_CORES = {
-        スプラザコ: "実は私がこのサイトの作者です。おもしろいものを作り続けてまいります。",
+        新年太郎:
+          "名前は毎年恒例の新年太郎でございます。どうかお見知りおきください。",
+        スプラザコ:
+          "実は私がこのサイトの作者です。おもしろいものを作り続けてまいります。",
         supurazako:
           "実は私がこのサイトの作者です。おもしろいものを作り続けてまいります。",
         鏡餅: "私は鏡餅です。どうか分解しないでください。食べるなら早めにお願いいたします。",
@@ -161,6 +593,7 @@
 
       const LOADING_TEXTS = [
         "挨拶をしたためています",
+        "挨拶を生成しています",
         "筆を走らせています",
         "こたつの中で考えています",
         "年賀状の続きを書いています",
@@ -169,6 +602,14 @@
       ];
 
       const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+      const makeTerm = () => {
+        if (Math.random() < 0.6) {
+          const modifier = pick(MODIFIERS);
+          return `${modifier.word}${modifier.joiner}${pick(NOUNS)}`;
+        }
+        return `${pick(NOUNS)}の${pick(SUFFIXES)}`;
+      };
 
       const normalize = (value) =>
         value.normalize("NFKC").replace(/\s+/g, "").toLowerCase();
@@ -180,9 +621,27 @@
       let currentName = "";
       let seenBodies = new Set();
 
-      const generateBody = (name) => {
-        const core = SPECIAL_CORES[normalize(name)] ?? pick(CORES);
-        return `${pick(OPENERS)}${core}${pick(CLOSERS)}`;
+      const buildMain = (name) => SPECIAL_CORES[normalize(name)] ?? pick(FRAMES)();
+
+      const buildBody = (name) => {
+        let opener = Math.random() < 0.85 ? pick(OPENERS) : "";
+        let closer = Math.random() < 0.65 ? pick(CLOSERS) : "";
+        let main = buildMain(name);
+
+        for (let attempt = 0; attempt < 50; attempt++) {
+          const body = `${opener}${main}${closer}`;
+          if ([...body].length <= BODY_MAX) return body;
+
+          if (closer) {
+            closer = "";
+          } else if (opener) {
+            opener = "";
+          } else {
+            main = buildMain(name);
+          }
+        }
+
+        return main;
       };
 
       const createGreeting = (name) => {
@@ -191,9 +650,9 @@
           seenBodies = new Set();
         }
 
-        let body = generateBody(name);
+        let body = buildBody(name);
         for (let attempt = 0; attempt < 50 && seenBodies.has(body); attempt++) {
-          body = generateBody(name);
+          body = buildBody(name);
         }
         if (seenBodies.has(body)) seenBodies.clear();
         seenBodies.add(body);
