@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>おもしろ新年挨拶メーカー</title>
+
+    <meta
+      name="description"
+      content="名前を入れるだけで、おもしろおかしい新年の挨拶が完成。そのままツイートできます。"
+    />
+
+    <meta property="og:title" content="おもしろ新年挨拶メーカー" />
+    <meta
+      property="og:description"
+      content="名前を入れるだけで、おもしろおかしい新年の挨拶が完成。そのままツイートできます。"
+    />
+    <meta property="og:url" content="https://new-year.supurazako.com/" />
+    <meta
+      property="og:image"
+      content="https://new-year.supurazako.com/og.png"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="おもしろ新年挨拶メーカー" />
+
+    <meta name="twitter:title" content="おもしろ新年挨拶メーカー" />
+    <meta
+      name="twitter:description"
+      content="名前を入れるだけで、おもしろおかしい新年の挨拶が完成。そのままツイートできます。"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://new-year.supurazako.com/og.png"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>おもしろ新年挨拶メーカー</h1>
+    </header>
+    <main>
+      <section id="question">
+        <p>あなたは新年を迎えましたか？</p>
+        <button id="yes" type="button">はい</button>
+        <button id="no" type="button">いいえ</button>
+      </section>
+      <section id="input-section" style="display: none">
+        <p>あなたの名前を入力してください</p>
+        <input
+          id="name-input"
+          type="text"
+          maxlength="12"
+          placeholder="例: スプラザコ"
+          aria-label="あなたの名前"
+          autocomplete="off"
+        />
+        <p id="name-error" role="alert" hidden></p>
+        <button id="generate" type="button">挨拶を作る</button>
+      </section>
+      <section id="result" style="display: none">
+        <p id="result-text"></p>
+      </section>
+      <section id="retry" style="display: none">
+        <button id="tweet" type="button" style="display: none">
+          ツイートする
+        </button>
+        <button id="retry-button" type="button" style="display: none">
+          もう一度つくる
+        </button>
+        <button id="restart" type="button">最初からやり直す</button>
+      </section>
+    </main>
+
+    <hr />
+
+    <footer>
+      <p>© <span id="year"></span> supurazako</p>
+    </footer>
+
+    <script>
+      const questionSection = document.querySelector("#question");
+      const yesButton = questionSection.querySelector("#yes");
+      const noButton = questionSection.querySelector("#no");
+
+      const inputSection = document.querySelector("#input-section");
+      const nameInput = inputSection.querySelector("#name-input");
+      const nameError = inputSection.querySelector("#name-error");
+      const generateButton = inputSection.querySelector("#generate");
+
+      const resultSection = document.querySelector("#result");
+      const resultText = resultSection.querySelector("#result-text");
+
+      const retrySection = document.querySelector("#retry");
+      const tweetButton = retrySection.querySelector("#tweet");
+      const retryButton = retrySection.querySelector("#retry-button");
+      const restartButton = retrySection.querySelector("#restart");
+
+      document.querySelector("#year").textContent = new Date().getFullYear();
+
+      const SITE_URL = "https://new-year.supurazako.com/";
+      const HASHTAG = "おもしろ新年挨拶メーカー";
+
+      const OPENERS = [
+        "あけましておめでとうございます。",
+        "新年あけましておめでとうございます。",
+        "謹賀新年。",
+        "新年おめでとうございます。",
+        "明けましておめでとうございます。",
+      ];
+
+      const CORES = [
+        "今年の抱負は「早起き」です。何時からを早起きと呼ぶかは、追って検討いたします。",
+        "今年の抱負は「こたつから出る」です。なお、こたつの中は大変快適であることが判明しております。",
+        "今年こそ計画的に物事を進めます。まずはこの決意を書いたメモを探すところから始めます。",
+        "今年の目標は「健康的な生活」です。具体的には、夜更かしを夜中の2時までに留めます。",
+        "今年の抱負は「節約」です。初売りには行きません。福袋だけは別枠で検討しております。",
+        "今年こそ早起きを習慣化いたします。目標は朝9時です。達成できれば立派な早起きです。",
+        "今年は「運動する」と決めました。とりあえず、布団から出る運動から始める所存です。",
+        "今年こそ本を読む年にいたします。積読（つんどく）は、すでに読了ということで処理済みです。",
+        "年末の大掃除は順調です。押し入れを開けたところで、作戦を中断しております。",
+        "鏡餅の分解を試みましたが、分解できないことが判明いたしました。ご報告まで。",
+        "初詣でおみくじを引いたところ「大吉」でした。調子に乗らないよう気をつけます。",
+        "おせちを食べすぎました。体重計に乗るのは、三が日が明けてからにいたします。",
+        "元旦に「今年こそ早起きする」と宣言しましたが、先ほどまで布団の中におりました。",
+        "初夢を見ました。布団の中で寝ている夢でしたが、寝正月としては上出来だと思います。",
+        "年賀状を書こうと筆を執ったところ、手にしていたのはスマートフォンでした。",
+        "年末に買った鏡餅が、まだ鏡餅の形をしております。食べどきが分かりません。",
+        "旧年中は大変お世話になりました。今年も何かとご迷惑をおかけするかと存じます。",
+        "お年玉の受付は本日より開始しております。金額の上限は設けておりません。なお、下限も設けておりません。",
+        "今年こそはおごらせていただきます。実施時期については、追ってご連絡いたします。",
+        "昨年の忘年会で言いそびれた話を、今年の新年会でいたします。内容はまだ決めておりません。",
+        "今年も「今度ご飯行きましょう」と申し上げる所存です。実現率は昨年と同程度を見込んでおります。",
+        "新年早々恐縮ですが、去年借りた本をまだ読んでおりません。今年こそ返却いたします。",
+        "新年の抱負を聞かれたので「前向きに生きる」と答えておきました。具体的な予定は未定です。",
+        "財布の中身は年末から進化しておりませんが、気持ちだけは新札でございます。",
+      ];
+
+      const CLOSERS = [
+        "本年も何卒よろしくお願い申し上げます。",
+        "今年もどうぞよろしくお願いいたします。",
+        "本年も変わらぬお付き合いのほど、よろしくお願いいたします。",
+        "何卒よろしくお願い申し上げます。",
+        "今年も温かく見守っていただけますと幸いです。",
+      ];
+
+      const SPECIAL_CORES = {
+        スプラザコ: "実は私がこのサイトの作者です。おもしろいものを作り続けてまいります。",
+        supurazako:
+          "実は私がこのサイトの作者です。おもしろいものを作り続けてまいります。",
+        鏡餅: "私は鏡餅です。どうか分解しないでください。食べるなら早めにお願いいたします。",
+        かがみもち:
+          "私は鏡餅です。どうか分解しないでください。食べるなら早めにお願いいたします。",
+        サンタ: "クリスマスは終わりましたが、プレゼントの受付は引き続き承っております。",
+        サンタクロース:
+          "クリスマスは終わりましたが、プレゼントの受付は引き続き承っております。",
+        santa:
+          "クリスマスは終わりましたが、プレゼントの受付は引き続き承っております。",
+        北海道情報大学: "北海道情報大学の皆さま、旧年中は大変お世話になりました。",
+        北海道情報大: "北海道情報大学の皆さま、旧年中は大変お世話になりました。",
+      };
+
+      const LOADING_TEXTS = [
+        "挨拶をしたためています",
+        "筆を走らせています",
+        "こたつの中で考えています",
+        "年賀状の続きを書いています",
+        "新年の挨拶を練りに練っています",
+        "墨をすっています",
+      ];
+
+      const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+      const normalize = (value) =>
+        value.normalize("NFKC").replace(/\s+/g, "").toLowerCase();
+
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      let isGenerating = false;
+      let currentText = "";
+      let currentName = "";
+      let seenBodies = new Set();
+
+      const generateBody = (name) => {
+        const core = SPECIAL_CORES[normalize(name)] ?? pick(CORES);
+        return `${pick(OPENERS)}${core}${pick(CLOSERS)}`;
+      };
+
+      const createGreeting = (name) => {
+        if (name !== currentName) {
+          currentName = name;
+          seenBodies = new Set();
+        }
+
+        let body = generateBody(name);
+        for (let attempt = 0; attempt < 50 && seenBodies.has(body); attempt++) {
+          body = generateBody(name);
+        }
+        if (seenBodies.has(body)) seenBodies.clear();
+        seenBodies.add(body);
+
+        return `${name}です。${body}`;
+      };
+
+      const buildTweetUrl = (text) =>
+        `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(SITE_URL)}&hashtags=${encodeURIComponent(HASHTAG)}`;
+
+      const clearNameError = () => {
+        nameError.hidden = true;
+        nameError.textContent = "";
+      };
+
+      const showLoading = async () => {
+        resultText.textContent = pick(LOADING_TEXTS);
+        for (let i = 0; i < 5; i++) {
+          await sleep(250);
+          resultText.textContent += ".";
+        }
+      };
+
+      const showGreeting = async (name) => {
+        isGenerating = true;
+
+        inputSection.style.display = "none";
+        retrySection.style.display = "none";
+        resultSection.style.display = "block";
+
+        await showLoading();
+
+        currentText = createGreeting(name);
+        resultText.textContent = currentText;
+
+        tweetButton.style.display = "inline-block";
+        retryButton.style.display = "inline-block";
+        restartButton.style.display = "inline-block";
+        retrySection.style.display = "block";
+
+        isGenerating = false;
+      };
+
+      yesButton.addEventListener("click", () => {
+        questionSection.style.display = "none";
+        inputSection.style.display = "block";
+        nameInput.focus();
+      });
+
+      noButton.addEventListener("click", () => {
+        questionSection.style.display = "none";
+        inputSection.style.display = "none";
+        tweetButton.style.display = "none";
+        retryButton.style.display = "none";
+        restartButton.style.display = "inline-block";
+        retrySection.style.display = "block";
+        resultSection.style.display = "block";
+        resultText.textContent =
+          "新年を迎えていない方に新年の挨拶を作ることはできません";
+      });
+
+      generateButton.addEventListener("click", async () => {
+        if (isGenerating) return;
+
+        const name = nameInput.value.trim();
+        if (!name) {
+          nameError.textContent = "名前を入力してください";
+          nameError.hidden = false;
+          nameInput.focus();
+          return;
+        }
+
+        clearNameError();
+        await showGreeting(name);
+      });
+
+      nameInput.addEventListener("input", clearNameError);
+
+      nameInput.addEventListener("keydown", async (event) => {
+        if (event.key !== "Enter" || event.isComposing) return;
+        event.preventDefault();
+        generateButton.click();
+      });
+
+      retryButton.addEventListener("click", async () => {
+        if (isGenerating || !currentName) return;
+        await showGreeting(currentName);
+      });
+
+      restartButton.addEventListener("click", () => {
+        nameInput.value = "";
+        currentText = "";
+        currentName = "";
+        seenBodies.clear();
+        clearNameError();
+
+        retrySection.style.display = "none";
+        resultSection.style.display = "none";
+        inputSection.style.display = "none";
+        questionSection.style.display = "block";
+      });
+
+      tweetButton.addEventListener("click", () => {
+        if (!currentText) return;
+        window.open(
+          buildTweetUrl(currentText),
+          "_blank",
+          "noopener,noreferrer",
+        );
+      });
+    </script>
+  </body>
+</html>
