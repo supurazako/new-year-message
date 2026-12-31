@@ -9,30 +9,6 @@
       name="description"
       content="名前を入れるだけで、お正月の言葉と日常の言葉が混ざり合ったおもしろ新年の挨拶が完成。そのままツイートできます。"
     />
-
-    <meta property="og:title" content="新年挨拶メーカー" />
-    <meta
-      property="og:description"
-      content="名前を入れるだけで、お正月の言葉と日常の言葉が混ざり合ったおもしろ新年の挨拶が完成。そのままツイートできます。"
-    />
-    <meta property="og:url" content="https://new-year.supurazako.com/" />
-    <meta
-      property="og:image"
-      content="https://new-year.supurazako.com/og.png"
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="新年挨拶メーカー" />
-
-    <meta name="twitter:title" content="新年挨拶メーカー" />
-    <meta
-      name="twitter:description"
-      content="名前を入れるだけで、お正月の言葉と日常の言葉が混ざり合ったおもしろ新年の挨拶が完成。そのままツイートできます。"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:image"
-      content="https://new-year.supurazako.com/og.png"
-    />
   </head>
   <body>
     <header>
@@ -58,7 +34,7 @@
         <button id="generate" type="button">挨拶を作る</button>
       </section>
       <section id="result" style="display: none">
-        <p id="result-text"></p>
+        <p id="result-text" style="white-space: pre-wrap"></p>
       </section>
       <section id="retry" style="display: none">
         <button id="tweet" type="button" style="display: none">
@@ -101,7 +77,6 @@
       document.querySelector("#year").textContent = THIS_YEAR;
 
       const SITE_URL = "https://new-year.supurazako.com/";
-      const HASHTAG = "新年挨拶メーカー";
       const BODY_MAX = 96;
 
       const OPENERS = [
@@ -623,14 +598,13 @@
 
       const buildMain = (name) => SPECIAL_CORES[normalize(name)] ?? pick(FRAMES)();
 
-      const buildBody = (name) => {
+      const buildParts = (name) => {
         let opener = Math.random() < 0.85 ? pick(OPENERS) : "";
         let closer = Math.random() < 0.65 ? pick(CLOSERS) : "";
         let main = buildMain(name);
 
         for (let attempt = 0; attempt < 50; attempt++) {
-          const body = `${opener}${main}${closer}`;
-          if ([...body].length <= BODY_MAX) return body;
+          if ([...`${opener}${main}${closer}`].length <= BODY_MAX) break;
 
           if (closer) {
             closer = "";
@@ -641,7 +615,7 @@
           }
         }
 
-        return main;
+        return { opener, main, closer };
       };
 
       const createGreeting = (name) => {
@@ -650,18 +624,20 @@
           seenBodies = new Set();
         }
 
-        let body = buildBody(name);
-        for (let attempt = 0; attempt < 50 && seenBodies.has(body); attempt++) {
-          body = buildBody(name);
+        let parts = buildParts(name);
+        for (let attempt = 0; attempt < 50 && seenBodies.has(parts.main); attempt++) {
+          parts = buildParts(name);
         }
-        if (seenBodies.has(body)) seenBodies.clear();
-        seenBodies.add(body);
+        if (seenBodies.has(parts.main)) seenBodies.clear();
+        seenBodies.add(parts.main);
 
-        return `${name}です。${body}`;
+        return [`${name}です。${parts.opener}`, parts.main, parts.closer, SITE_URL]
+          .filter((line) => line !== "")
+          .join("\n");
       };
 
       const buildTweetUrl = (text) =>
-        `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(SITE_URL)}&hashtags=${encodeURIComponent(HASHTAG)}`;
+        `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`;
 
       const clearNameError = () => {
         nameError.hidden = true;
