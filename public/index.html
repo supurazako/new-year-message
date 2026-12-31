@@ -547,21 +547,6 @@
           `「${makeTerm()}」と「${makeTerm()}」を比較したところ、${pick(COMPARE_RESULTS)}。`,
       ];
 
-      const SPECIAL_CORES = {
-        新年太郎:
-          "名前は毎年恒例の新年太郎でございます。どうかお見知りおきください。",
-        鏡餅: "私は鏡餅です。どうか分解しないでください。食べるなら早めにお願いいたします。",
-        かがみもち:
-          "私は鏡餅です。どうか分解しないでください。食べるなら早めにお願いいたします。",
-        サンタ: "クリスマスは終わりましたが、プレゼントの受付は引き続き承っております。",
-        サンタクロース:
-          "クリスマスは終わりましたが、プレゼントの受付は引き続き承っております。",
-        santa:
-          "クリスマスは終わりましたが、プレゼントの受付は引き続き承っております。",
-        北海道情報大学: "北海道情報大学の皆さま、旧年中は大変お世話になりました。",
-        北海道情報大: "北海道情報大学の皆さま、旧年中は大変お世話になりました。",
-      };
-
       const LOADING_TEXTS = [
         "挨拶をしたためています",
         "挨拶を生成しています",
@@ -582,9 +567,6 @@
         return `${pick(NOUNS)}の${pick(SUFFIXES)}`;
       };
 
-      const normalize = (value) =>
-        value.normalize("NFKC").replace(/\s+/g, "").toLowerCase();
-
       const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
       let isGenerating = false;
@@ -592,12 +574,12 @@
       let currentName = "";
       let seenBodies = new Set();
 
-      const buildMain = (name) => SPECIAL_CORES[normalize(name)] ?? pick(FRAMES)();
+      const buildMain = () => pick(FRAMES)();
 
-      const buildParts = (name) => {
+      const buildParts = () => {
         let opener = Math.random() < 0.85 ? pick(OPENERS) : "";
         let closer = Math.random() < 0.65 ? pick(CLOSERS) : "";
-        let main = buildMain(name);
+        let main = buildMain();
 
         for (let attempt = 0; attempt < 50; attempt++) {
           if ([...`${opener}${main}${closer}`].length <= BODY_MAX) break;
@@ -607,7 +589,7 @@
           } else if (opener) {
             opener = "";
           } else {
-            main = buildMain(name);
+            main = buildMain();
           }
         }
 
@@ -620,9 +602,9 @@
           seenBodies = new Set();
         }
 
-        let parts = buildParts(name);
+        let parts = buildParts();
         for (let attempt = 0; attempt < 50 && seenBodies.has(parts.main); attempt++) {
-          parts = buildParts(name);
+          parts = buildParts();
         }
         if (seenBodies.has(parts.main)) seenBodies.clear();
         seenBodies.add(parts.main);
